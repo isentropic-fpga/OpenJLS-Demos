@@ -1,0 +1,3 @@
+# Build trees and bitstreams stay local: build them with build_all_bitness.sh
+*/build/
+*/bitstreams/
