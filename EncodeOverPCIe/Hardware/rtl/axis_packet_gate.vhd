@@ -62,7 +62,7 @@ end entity axis_packet_gate;
 architecture rtl of axis_packet_gate is
 
   signal sCredits : unsigned(15 downto 0) := (others => '0');
-  signal sOpen    : std_logic;
+  signal sOpen    : std_logic := '0';
   signal sReady   : std_logic;
   signal sValid   : std_logic := '0';
   signal sBvalid  : std_logic := '0';
@@ -84,9 +84,8 @@ begin
   s_axi_ctrl_rresp   <= "00";
   s_axi_ctrl_rvalid  <= sRvalid;
 
-  -- A registered slice, so tready does not chain combinationally into the core. A beat is
-  -- taken only while credit remains; the slice spends it when it takes the TLAST beat.
-  sOpen         <= '1' when sCredits /= 0 else '0';
+  -- A registered slice; sOpen is a register too, so the credit compare stays off the
+  -- tready path into the core. The slice spends a credit when it takes the TLAST beat.
   sReady        <= sOpen and (m_axis_tready or not sValid);
   s_axis_tready <= sReady;
   m_axis_tvalid <= sValid;
@@ -105,6 +104,9 @@ begin
         m_axis_tlast <= s_axis_tlast;
         if (s_axis_tlast = '1') then
           sCredits <= sCredits - 1;
+          if (sCredits = 1) then
+            sOpen <= '0';
+          end if;
         end if;
       end if;
 
@@ -114,6 +116,11 @@ begin
       if (sWready = '1') then
         sBvalid  <= '1';
         sCredits <= unsigned(s_axi_ctrl_wdata(15 downto 0));
+        if (unsigned(s_axi_ctrl_wdata(15 downto 0)) /= 0) then
+          sOpen <= '1';
+        else
+          sOpen <= '0';
+        end if;
       end if;
 
       if (s_axi_ctrl_rready = '1') then
@@ -125,6 +132,7 @@ begin
 
       if (aresetn = '0') then
         sCredits <= (others => '0');
+        sOpen    <= '0';
         sValid   <= '0';
         sBvalid  <= '0';
         sRvalid  <= '0';
