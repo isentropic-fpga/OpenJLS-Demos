@@ -36,11 +36,27 @@ OSVVM, golden-model and post-synthesis suites.
 [`EncodeOverEthernet/README.md`](EncodeOverEthernet/README.md) reproduces it
 from a clean clone.
 
+## Encode over PCIe
+
+[`EncodeOverPCIe/`](EncodeOverPCIe/README.md) — the same encode on a PCIe FPGA card
+with no CPU and no DDR: the host writes pixels into the OpenJLS core through an XDMA
+stream and reads the `.jls` back. The reference board is an XCKU3P PCIe card, with the
+core at **325 MHz**; everything board-specific is in one directory.
+
+### Outcome
+
+On the XCKU3P card, the whole golden corpus (**5659 images at every depth 8–16**) plus
+6000 images in no-reset streams encodes **byte-exact against CharLS**: 11659/11659, the
+same per-image results as the PYNQ-Z2. A 7216 × 5412 16-bit image encodes at
+642 MB/s of pixels (about one pixel per clock). Results:
+[`EncodeOverPCIe/Verification/out/report.md`](EncodeOverPCIe/Verification/out/report.md).
+
 ## Repository layout
 
 | Path | What |
 |---|---|
 | [`EncodeOverEthernet/`](EncodeOverEthernet/README.md) | The demo above: software, PYNQ-Z2 hardware build, verification. Other boards go beside `Hardware/pynq-z2/`. |
+| [`EncodeOverPCIe/`](EncodeOverPCIe/README.md) | The PCIe demo: XDMA design, board files under `Hardware/ku3p-pcie/`, host client, verification. |
 | `ThirdParty/OpenJLS` | The encoder core (submodule); owns the image corpus and the CharLS reference the verification uses. |
 
 ## About
