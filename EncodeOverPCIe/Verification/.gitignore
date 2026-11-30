@@ -1,0 +1,4 @@
+# Sweep scratch; results.csv and report.md are committed
+out/*
+!out/results.csv
+!out/report.md
