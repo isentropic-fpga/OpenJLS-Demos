@@ -5,6 +5,8 @@ and read the `.jls` files back. The card has no CPU and no DDR: the host writes 
 straight into the OpenJLS core through an XDMA stream and reads the encoded stream back
 the same way.
 
+![Host PC running ojls_pcie talks to the xdma driver, which exchanges image data and the compressed stream with an XCKU3P PCIe card. On the card, the XDMA IP sends pixels over AXI4-Stream through clock and width converters into the OpenJLS core at 325 MHz; the encoded stream returns through the ready and packet gates and the converters to XDMA. XDMA's AXI4-Lite BAR configures the core and the gates.](../Docs/Images/EncodeOverPCIe_arch.png)
+
 ```
 host ── PCIe ── XDMA (AXI-Stream: 1 H2C + 1 C2H, AXI-Lite BAR)
                  ├─ BAR → SmartConnect → openjls_axis_regs (0x0000)

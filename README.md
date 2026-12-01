@@ -43,6 +43,8 @@ with no CPU and no DDR: the host writes pixels into the OpenJLS core through an 
 stream and reads the `.jls` back. The reference board is an XCKU3P PCIe card, with the
 core at **325 MHz**; everything board-specific is in one directory.
 
+![A host PC sends raw image data over PCIe to an FPGA card. On the card, the XDMA engine streams the pixels straight into the OpenJLS encoder and streams the compressed JPEG-LS back over the same link; no CPU or DDR on the card is involved.](Docs/Images/EncodeOverPCIe_arch.png)
+
 ### Outcome
 
 On the XCKU3P card, the whole golden corpus (**5659 images at every depth 8–16**) plus
