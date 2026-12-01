@@ -26,7 +26,7 @@ u-dma-buf), so porting to another board is a block-design and device-tree job.
 
 ### Outcome
 
-On a PYNQ-Z2, the whole OpenJLS golden corpus — **5639 images at every pixel
+On a PYNQ-Z2, the whole OpenJLS golden corpus — **5659 images at every pixel
 depth 8–16**, including the full-size originals too large to simulate — encodes
 **byte-exact against the CharLS reference encoder**.
 

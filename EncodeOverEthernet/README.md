@@ -198,7 +198,7 @@ Then run it (target defaults to `xilinx@192.168.2.99`; override with `BOARD=`):
 ```sh
 cd EncodeOverEthernet/Verification
 ./run_hil_sweep.py --dry-run   # preflight: board, ssh key, corpus, CharLS
-./run_hil_sweep.py             # every depth, 5639 images + 6000 stream images
+./run_hil_sweep.py             # every depth, 5659 images + 6000 stream images
 ```
 
 `--dry-run` prints the exact command for anything missing. The full sweep
@@ -209,7 +209,7 @@ smoke test.
 ==================== summary ====================
   b8 :  732 pass     0 fail     0 skip   [OK]
   ...
-  all: 11639 pass, 0 fail, 0 skip
+  all: 11659 pass, 0 fail, 0 skip
 ```
 
 Exit status is non-zero on any mismatch; per-image results go to
