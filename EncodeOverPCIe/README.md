@@ -186,6 +186,9 @@ frequency the MMCM makes exactly.
   the next image's first bytes could land in the descriptors left over from the previous
   read. `axis_packet_gate` holds the encoded stream until the host allows the next image:
   the client allows one image per read, and only after the previous read has returned.
+* **Ready gate.** `axis_ready_gate` is a test aid: it throttles the encoder's output so
+  the HIL can check the core under back-pressure. It runs at full rate by default, so a
+  plain encode is never throttled.
 * **64-bit prefetchable BARs.** A root port without hot-plug may only have a
   prefetchable window, sized at boot for whatever card was there. No register on the
   BAR has read side effects.
