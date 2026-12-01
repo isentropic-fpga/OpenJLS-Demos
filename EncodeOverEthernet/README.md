@@ -4,7 +4,7 @@ Stream raw images to an FPGA board over TCP, encode them to JPEG-LS **entirely i
 hardware**, and stream the `.jls` files back. The board's CPU only moves bytes
 between the socket and an AXI DMA; the encode is the OpenJLS core in the PL.
 
-![Host PC running ojls_client exchanges image data and the compressed stream with a PYNQ-Z2 over TCP. On the board, ojls_server copies pixels into DDR, an AXI DMA moves them over AXI4 and streams them into the OpenJLS core in the FPGA over AXI4-Stream, and the server configures the core directly over AXI4-Lite.](../Docs/Images/EncodeOverEthernet_arch.png)
+![Host PC running ojls_client exchanges image data and the compressed stream with a PYNQ-Z2 over TCP. On the board, ojls_server copies pixels into DDR, an AXI DMA moves them over AXI4 and streams them into the OpenJLS core in the FPGA over AXI4-Stream, the encoded stream returns through a ready gate to the DMA, and the server configures the core directly over AXI4-Lite.](../Docs/Images/EncodeOverEthernet_arch.png)
 
 This is the reproduction guide for the PYNQ-Z2 build: top to bottom, from a
 clean clone to a board that encodes images. Design rationale, manual bring-up
