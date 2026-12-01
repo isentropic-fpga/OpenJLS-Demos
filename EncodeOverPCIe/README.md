@@ -184,8 +184,8 @@ frequency the MMCM makes exactly.
 * **Packet gate.** The XDMA driver ends a C2H read at TLAST only when the device is
   opened with `O_TRUNC`, and stops the engine from software after that. Without the gate,
   the next image's first bytes could land in the descriptors left over from the previous
-  read. `axis_packet_gate` passes one packet per credit; the client credits one image
-  per read it posts.
+  read. `axis_packet_gate` holds the encoded stream until the host allows the next image:
+  the client allows one image per read, and only after the previous read has returned.
 * **64-bit prefetchable BARs.** A root port without hot-plug may only have a
   prefetchable window, sized at boot for whatever card was there. No register on the
   BAR has read side effects.

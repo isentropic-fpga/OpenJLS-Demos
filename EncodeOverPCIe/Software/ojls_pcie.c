@@ -113,7 +113,7 @@ static void card_close(struct card *c)
 }
 
 /* Dimensions, then a core reset (CTRL.APPLY), the ready level (which also drops any beat
- * the ready gate holds) and no packet credit. */
+ * the ready gate holds) and the packet gate closed. */
 static int card_configure(const struct card *c, uint16_t width, uint16_t height, uint32_t ready_pct)
 {
     const int64_t  deadline = now_us() + 100000;
@@ -244,7 +244,8 @@ struct c2h_job {
     int                err;
 };
 
-/* One read per image, each credited only once the previous read has returned. */
+/* One read per image; the packet gate lets the next image out only after the previous
+ * read has returned. */
 static void *c2h_reader(void *arg)
 {
     struct c2h_job *j = arg;
