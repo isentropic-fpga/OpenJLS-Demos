@@ -2,19 +2,19 @@
 
 Each image encoded on the XCKU3P PCIe card and byte-compared against CharLS; per-image results are in results.csv.
 
-OpenJLS v1.6.0 (version register), core clock 325 MHz.
+OpenJLS v1.7.0 (version register), core clock 325 MHz.
 
 | Depth | OpenJLS commit | Sources hash | Build hash |
 |--:|--|--|--|
-| 8 | ee99d9c83bf5 | ec242ecd5e05 | 8ede2bb2ce0f |
-| 9 | ee99d9c83bf5 | ec242ecd5e05 | 8ede2bb2ce0f |
-| 10 | ee99d9c83bf5 | ec242ecd5e05 | 8ede2bb2ce0f |
-| 11 | ee99d9c83bf5 | ec242ecd5e05 | 8ede2bb2ce0f |
-| 12 | ee99d9c83bf5 | ec242ecd5e05 | 8ede2bb2ce0f |
-| 13 | ee99d9c83bf5 | ec242ecd5e05 | 8ede2bb2ce0f |
-| 14 | ee99d9c83bf5 | ec242ecd5e05 | 8ede2bb2ce0f |
-| 15 | ee99d9c83bf5 | ec242ecd5e05 | 8ede2bb2ce0f |
-| 16 | ee99d9c83bf5 | ec242ecd5e05 | 8ede2bb2ce0f |
+| 8 | f563277ad2a6 | d7b4734403b5 | 4fa9ce2df6b7 |
+| 9 | f563277ad2a6 | d7b4734403b5 | 4fa9ce2df6b7 |
+| 10 | f563277ad2a6 | d7b4734403b5 | 4fa9ce2df6b7 |
+| 11 | f563277ad2a6 | d7b4734403b5 | 4fa9ce2df6b7 |
+| 12 | f563277ad2a6 | d7b4734403b5 | 4fa9ce2df6b7 |
+| 13 | f563277ad2a6 | d7b4734403b5 | 4fa9ce2df6b7 |
+| 14 | f563277ad2a6 | d7b4734403b5 | 4fa9ce2df6b7 |
+| 15 | f563277ad2a6 | d7b4734403b5 | 4fa9ce2df6b7 |
+| 16 | f563277ad2a6 | d7b4734403b5 | 4fa9ce2df6b7 |
 
 ## One image per reset
 
