@@ -4,10 +4,10 @@
 -- This file is part of OpenJLS-Demos. Available under GPLv3 or a
 -- commercial license. See LICENSE.md and README.md for details.
 --
--- axis_packet_gate: passes one AXI4-Stream packet per host credit
+-- axis_packet_gate: passes only as many AXI4-Stream packets as the host allows
 --
--- A write sets the credit count (any address); each TLAST handshake spends one, and the
--- stream stalls at zero. The host credits a packet only after posting the C2H read for it:
+-- A write sets the number of packets allowed (any address); each TLAST handshake takes one
+-- off, and the stream stalls at zero. The host allows a packet only after posting its C2H read:
 -- the XDMA driver stops its engine in software after TLAST, so an ungated next packet would
 -- land in the leftover descriptors of the previous read. Reads return the count.
 -- Plain VHDL: Vivado rejects VHDL-2008 at the top of a BD module reference.
@@ -61,7 +61,7 @@ end entity axis_packet_gate;
 
 architecture rtl of axis_packet_gate is
 
-  signal sCredits : unsigned(15 downto 0) := (others => '0');
+  signal sAllowed : unsigned(15 downto 0) := (others => '0');
   signal sOpen    : std_logic := '0';
   signal sReady   : std_logic;
   signal sValid   : std_logic := '0';
@@ -80,12 +80,12 @@ begin
   s_axi_ctrl_bresp   <= "00";
   s_axi_ctrl_bvalid  <= sBvalid;
   s_axi_ctrl_arready <= sArready;
-  s_axi_ctrl_rdata   <= std_logic_vector(resize(sCredits, 32));
+  s_axi_ctrl_rdata   <= std_logic_vector(resize(sAllowed, 32));
   s_axi_ctrl_rresp   <= "00";
   s_axi_ctrl_rvalid  <= sRvalid;
 
-  -- A registered slice; sOpen is a register too, so the credit compare stays off the
-  -- tready path into the core. The slice spends a credit when it takes the TLAST beat.
+  -- A registered slice; sOpen is a register too, so the count compare stays off the
+  -- tready path into the core. The count drops when the slice takes the TLAST beat.
   sReady        <= sOpen and (m_axis_tready or not sValid);
   s_axis_tready <= sReady;
   m_axis_tvalid <= sValid;
@@ -103,8 +103,8 @@ begin
         m_axis_tkeep <= s_axis_tkeep;
         m_axis_tlast <= s_axis_tlast;
         if (s_axis_tlast = '1') then
-          sCredits <= sCredits - 1;
-          if (sCredits = 1) then
+          sAllowed <= sAllowed - 1;
+          if (sAllowed = 1) then
             sOpen <= '0';
           end if;
         end if;
@@ -115,7 +115,7 @@ begin
       end if;
       if (sWready = '1') then
         sBvalid  <= '1';
-        sCredits <= unsigned(s_axi_ctrl_wdata(15 downto 0));
+        sAllowed <= unsigned(s_axi_ctrl_wdata(15 downto 0));
         if (unsigned(s_axi_ctrl_wdata(15 downto 0)) /= 0) then
           sOpen <= '1';
         else
@@ -131,7 +131,7 @@ begin
       end if;
 
       if (aresetn = '0') then
-        sCredits <= (others => '0');
+        sAllowed <= (others => '0');
         sOpen    <= '0';
         sValid   <= '0';
         sBvalid  <= '0';
