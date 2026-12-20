@@ -83,16 +83,26 @@ add_files -fileset constrs_1 -norecurse $board(xdc)
 update_compile_order -fileset sources_1
 
 if {[lsearch $argv --bitstream] >= 0} {
-  launch_runs impl_1 -to_step write_bitstream -jobs 1
-  wait_on_run impl_1
-  if {[get_property PROGRESS [get_runs impl_1]] ne "100%"} {
-    error "Implementation failed — open the project in $proj_dir to inspect."
-  }
-  # Vivado writes the .bit despite violated timing, so gate on it here.
-  set wns [get_property STATS.WNS [get_runs impl_1]]
-  set whs [get_property STATS.WHS [get_runs impl_1]]
-  if {$wns eq "" || $whs eq ""} {
-    error "Could not read post-route WNS/WHS for impl_1 — cannot certify timing."
+  # A near miss is mostly placement noise: retry other placer directives, keep the clock.
+  set directives [expr {$explore ? "Default" : "Default ExtraTimingOpt ExtraNetDelay_high Explore"}]
+  foreach directive $directives {
+    if {$directive ne "Default"} {
+      reset_runs impl_1
+      set_property STEPS.PLACE_DESIGN.ARGS.DIRECTIVE $directive [get_runs impl_1]
+    }
+    launch_runs impl_1 -to_step write_bitstream -jobs 1
+    wait_on_run impl_1
+    if {[get_property PROGRESS [get_runs impl_1]] ne "100%"} {
+      error "Implementation failed — open the project in $proj_dir to inspect."
+    }
+    # Vivado writes the .bit despite violated timing, so gate on it here.
+    set wns [get_property STATS.WNS [get_runs impl_1]]
+    set whs [get_property STATS.WHS [get_runs impl_1]]
+    if {$wns eq "" || $whs eq ""} {
+      error "Could not read post-route WNS/WHS for impl_1 — cannot certify timing."
+    }
+    puts "Placer directive $directive: post-route slack setup $wns ns, hold $whs ns"
+    if {$wns >= 0 && $whs >= 0} { break }
   }
   if {$explore} {
     # Only paths inside the encoder clock: the XDMA's own 250 MHz domain is fixed.
