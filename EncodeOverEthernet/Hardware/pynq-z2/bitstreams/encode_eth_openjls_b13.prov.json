@@ -1,8 +1,8 @@
 {
- "sources_hash": "ec242ecd5e05",
- "build_hash": "9335daea3cce",
- "openjls_commit": "50892d8dc973",
- "demos_commit": "66284b0befb7+dirty",
+ "sources_hash": "d7b4734403b5",
+ "build_hash": "a881a690eafb",
+ "openjls_commit": "f563277ad2a6",
+ "demos_commit": "3949c5042dff+dirty",
  "bitness": 13,
- "bit_sha256": "9308be8936b27f169f2a464cc0fe0999d4d7b8929ebb0f0d70f53ae002d93f7f"
+ "bit_sha256": "0abeabaab331e0747ea24098f419954fd24563d93aa079e3c2b67fb3b926ee5d"
 }

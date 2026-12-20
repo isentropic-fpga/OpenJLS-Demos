@@ -95,7 +95,7 @@ Verification/board_reload.sh Hardware/ku3p-pcie/bitstreams/encode_pcie_openjls_b
 
 ```
 0e:00.0 Serial controller [0700]: Xilinx Corporation Device [10ee:9034], link 8.0 GT/s PCIe x1
-openjls: v1.6.0 on /dev/xdma0: BITNESS 8, 8 bytes/beat out, max 65535x65535
+openjls: v1.7.0 on /dev/xdma0: BITNESS 8, 8 bytes/beat out, max 65535x65535
 ```
 
 The link width is whatever the slot trains to: the reference results ran at Gen3 x1.

@@ -67,7 +67,7 @@ proc create_design {name sysclk_mhz core_mhz pcie_quad pcie_width} {
   set rst [create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset core_rst]
 
   # Datapath
-  set regs [create_bd_cell -type ip -vlnv isentropic:openjls:openjls_axis_regs:1.6 openjls_axis_regs_0]
+  set regs [create_bd_cell -type ip -vlnv isentropic:openjls:openjls_axis_regs:1.7 openjls_axis_regs_0]
   set_property -dict [list \
     CONFIG.BITNESS {8} \
     CONFIG.MAX_IMAGE_WIDTH {65535} \
